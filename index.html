@@ -148,6 +148,10 @@ textarea{min-height:90px;resize:vertical}
 .f.bad .err{display:block}
 .small{font-size:12.5px;color:var(--text-2)}
 .small a{color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ok-box.fail{background:rgba(255,107,107,.12);color:#FF6B6B}
+.ok-box a{color:inherit;text-decoration:underline}
+.btn[disabled]{opacity:.6;pointer-events:none}
 .ok-box{display:none;background:rgba(53,201,138,.12);color:var(--success);border-radius:12px;padding:12px 14px;font-size:14px}
 
 /* FOOTER */
@@ -388,9 +392,10 @@ footer a:hover{color:var(--text)}
           <select id="arac" name="arac"><option value="">Seçin</option><option>1–5</option><option>6–20</option><option>21–50</option><option>51–200</option><option>200+</option></select><div class="err">Araç sayısını seçin.</div></div>
       </div>
       <div class="f"><label for="not">Mesajın</label><textarea id="not" name="not" maxlength="600" placeholder="Örn. 12 ticari aracımız var, yakıt fişlerini şoförlerin girmesini istiyoruz."></textarea></div>
-      <p class="small">Gönder'e bastığında e-posta uygulaman bu bilgilerle açılır. Bilgilerin yalnızca seninle iletişim kurmak için kullanılır. <a href="gizlilik.html">Gizlilik politikası</a></p>
-      <button class="btn btn-primary" type="submit">Gönder</button>
-      <div class="ok-box" id="okBox">E-posta uygulaman açıldı. Açılmadıysa bize doğrudan info@driventa.com.tr adresinden yazabilirsin.</div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="small">Bilgilerin yalnızca seninle iletişim kurmak için kullanılır ve form hizmet sağlayıcımız Web3Forms aracılığıyla bize iletilir. <a href="gizlilik.html">Gizlilik politikası</a></p>
+      <button class="btn btn-primary" type="submit" id="demoBtn">Gönder</button>
+      <div class="ok-box" id="okBox"></div>
     </form>
   </div>
 </section>
@@ -418,17 +423,31 @@ const links=document.getElementById('navLinks');
 document.getElementById('menuBtn').addEventListener('click',()=>links.classList.toggle('open'));
 links.addEventListener('click',e=>{ if(e.target.tagName==='A') links.classList.remove('open'); });
 
-// Demo formu: sunucu kullanmadan e-posta uygulamasını açar
+// Demo formu: talebi Web3Forms üzerinden doğrudan info@driventa.com.tr adresine gönderir
 const form=document.getElementById('demoForm');
-form.addEventListener('submit',e=>{
+const W3F_KEY='5a34d46d-0724-4652-81fd-889bc1f142ae';
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=n=>form[n].value.trim();
   const bad={ad:!v('ad'),eposta:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('eposta')),arac:!v('arac')};
   Object.entries(bad).forEach(([k,b])=>form.querySelector(`[data-f="${k}"]`).classList.toggle('bad',b));
   if(Object.values(bad).some(Boolean)) return;
-  const body=`Ad soyad: ${v('ad')}\nŞirket: ${v('sirket')||'-'}\nE-posta: ${v('eposta')}\nAraç sayısı: ${v('arac')}\n\n${v('not')}`;
-  location.href=`mailto:info@driventa.com.tr?subject=${encodeURIComponent('Driventa İşletme demo talebi')}&body=${encodeURIComponent(body)}`;
-  document.getElementById('okBox').style.display='block';
+  const box=document.getElementById('okBox'), btn=document.getElementById('demoBtn');
+  if(form.botcheck.checked) return; // robot
+  btn.disabled=true; btn.textContent='Gönderiliyor…'; box.style.display='none';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:`Driventa İşletme demo talebi – ${v('sirket')||v('ad')}`,from_name:'Driventa web sitesi',
+        replyto:v('eposta'),'Ad soyad':v('ad'),'Şirket':v('sirket')||'-','E-posta':v('eposta'),'Araç sayısı':v('arac'),'Mesaj':v('not')||'-',botcheck:false})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success) throw new Error(j.message||'gönderilemedi');
+    form.reset();
+    box.className='ok-box'; box.textContent='Teşekkürler! Talebin bize ulaştı. En kısa sürede e-posta ile dönüş yapacağız.';
+  }catch(err){
+    box.className='ok-box fail';
+    box.innerHTML='Talebin şu an gönderilemedi. Lütfen biraz sonra tekrar dene ya da bize doğrudan <a href="mailto:info@driventa.com.tr">info@driventa.com.tr</a> adresinden yaz.';
+  }
+  box.style.display='block'; btn.disabled=false; btn.textContent='Gönder';
 });
 form.addEventListener('input',e=>{ const f=e.target.closest('.f'); if(f) f.classList.remove('bad'); });
 </script>
