@@ -110,6 +110,15 @@ section{padding:90px 0}
 .pill.ok{background:rgba(53,201,138,.14);color:var(--success)}
 .pill.soon{background:var(--accent-soft);color:var(--accent)}
 .pill.late{background:rgba(255,107,107,.14);color:#FF6B6B}
+.bizshots{min-width:0}
+.shot-tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:12px;width:max-content;max-width:100%;overflow-x:auto}
+.shot-tabs button{border:0;background:none;color:var(--text-2);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.shot-tabs button.on{background:var(--accent);color:#101B32}
+.shot-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.35);background:var(--card);aspect-ratio:1600/931}
+.shot-frame a{display:block;width:100%;height:100%;cursor:zoom-in}
+.shot-frame a[hidden]{display:none}
+.shot-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.biz-how{display:block!important;margin-top:64px}
 .dash-note{font-size:12px;color:var(--text-2);margin-top:12px;text-align:center}
 
 /* PRICING */
@@ -280,34 +289,39 @@ footer a:hover{color:var(--text)}
 <section class="biz" id="isletmeler">
   <div class="wrap">
     <div>
-      <span class="badge">ERKEN ERİŞİM</span>
+      <span class="badge">YENİ · DRIVENTA İŞLETME</span>
       <h2>Driventa İşletme ile filonu tek panelden yönet</h2>
-      <p class="lead">Şoförlerin yakıtı ve masrafı telefondan girer, sen tüm filoyu web panelinden anlık görürsün. Excel tablolarına ve kayıp fişlere son.</p>
+      <p class="lead">Şoförlerin yakıtı ve masrafı telefondan girer, sen onaylarsın; tüm filoyu web panelinden anlık görürsün. Excel tablolarına ve kayıp fişlere son.</p>
       <ul class="checks">
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Şoför uygulaması:</b> Her şoför kendi aracına fiş, yakıt ve kilometre girer.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Yönetici paneli:</b> Araç bazlı maliyet, km başı gider, tüketim ve şoför karşılaştırması.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Filo bakım takvimi:</b> Hangi aracın bakımı, sigortası, muayenesi yaklaşıyor; tek listede.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Excel ile içe/dışa aktarım:</b> Mevcut araç listeni yükle, raporlarını muhasebeye gönder.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Şoför uygulaması:</b> Her şoför sadece kendisine atanan araçlara yakıt, bakım ve masraf girer; internet yokken de çalışır.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Yönetici onayı:</b> Kayıtlar önce onayına düşer; tek tıkla onayla ya da gerekçesini yazarak reddet.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Fiş fotoğrafı:</b> Şoför akaryakıt fişini çeker, tutar ve litre otomatik dolar; sen fişi panelden görürsün.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Raporlar ve Excel:</b> Araç ve şoför bazında masraf, km başı maliyet; tek tıkla Excel raporu.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Bakım ve belge takvimi:</b> Muayene, trafik sigortası, kasko ve periyodik bakımı yaklaşan araçlar tek listede.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span><b>Güvenli ve KVKK uyumlu:</b> Veriler Avrupa'daki veri merkezlerinde saklanır; her şoför yalnızca kendi kayıtlarını görür.</span></li>
       </ul>
-      <a href="#iletisim" class="btn btn-primary">Erken erişim için başvur</a>
+      <a href="#iletisim" class="btn btn-primary">Demo iste</a>
     </div>
-    <div class="dash" aria-label="Filo paneli önizlemesi">
-      <div class="dash-top"><b>Filo Özeti · Kasım</b><span>Örnek görünüm</span></div>
-      <div class="kpis">
-        <div class="kpi"><small>Araç</small><b>18</b></div>
-        <div class="kpi"><small>Aylık masraf</small><b>₺214.300</b></div>
-        <div class="kpi"><small>Km başı</small><b>₺4,82</b></div>
+    <div class="bizshots" aria-label="Driventa İşletme paneli ekran görüntüleri">
+      <div class="shot-tabs" role="tablist">
+        <button class="on" data-shot="0" role="tab">Kayıt onayları</button>
+        <button data-shot="1" role="tab">Raporlar</button>
+        <button data-shot="2" role="tab">Bakım takvimi</button>
       </div>
-      <table class="tbl">
-        <thead><tr><th>Plaka</th><th class="hide-m">Şoför</th><th>Durum</th><th>Bu ay</th></tr></thead>
-        <tbody>
-          <tr><td>34 BSY 101</td><td class="hide-m">A. Yılmaz</td><td><span class="pill late">Bakım geçti</span></td><td>₺18.450</td></tr>
-          <tr><td>34 BSY 117</td><td class="hide-m">M. Kaya</td><td><span class="pill soon">Kasko 12 gün</span></td><td>₺15.920</td></tr>
-          <tr><td>06 BSY 41</td><td class="hide-m">S. Demir</td><td><span class="pill ok">İyi durumda</span></td><td>₺12.300</td></tr>
-          <tr><td>35 BSY 208</td><td class="hide-m">E. Çelik</td><td><span class="pill ok">İyi durumda</span></td><td>₺11.780</td></tr>
-        </tbody>
-      </table>
-      <p class="dash-note">Temsilî görünümdür; değerler örnektir.</p>
+      <div class="shot-frame">
+        <a href="assets/panel-onay.webp" target="_blank" rel="noopener" title="Büyütmek için tıkla"><img src="assets/panel-onay.webp" alt="Kayıt onayları ekranı: şoförlerin girdiği yakıt kayıtları, fiş ve onay düğmeleri" width="1600" height="931" loading="lazy"></a>
+        <a href="assets/panel-rapor.webp" target="_blank" rel="noopener" title="Büyütmek için tıkla" hidden><img src="assets/panel-rapor.webp" alt="Raporlar ekranı: toplam masraf, aylık masraf grafiği ve masraf türleri" width="1600" height="931" loading="lazy"></a>
+        <a href="assets/panel-takvim.webp" target="_blank" rel="noopener" title="Büyütmek için tıkla" hidden><img src="assets/panel-takvim.webp" alt="Bakım takvimi ekranı: süresi geçen ve yaklaşan muayene, sigorta ve bakım işleri" width="1600" height="931" loading="lazy"></a>
+      </div>
+      <p class="dash-note">Gerçek panel ekranlarıdır; şirket, plaka ve şoför bilgileri örnektir. Büyütmek için resme tıkla.</p>
+    </div>
+  </div>
+  <div class="wrap biz-how">
+    <div class="sec-head" style="margin-bottom:22px"><span class="kicker">Nasıl çalışır?</span><h2 style="font-size:clamp(24px,3vw,32px)">Üç adımda filon kontrol altında</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Şirket hesabını açalım</h3><p>Demo görüşmesinin ardından şirketin için yönetim panelini açıyoruz. Araç listeni tek tek ya da Excel'den toplu olarak yüklersin.</p></div>
+      <div class="step"><h3>Şoförlerini davet et</h3><p>Şoförlerin Driventa uygulamasını indirir, şirketine özel katılım koduyla katılır. Her şoföre aracını panelden atarsın.</p></div>
+      <div class="step"><h3>Onayla ve raporla</h3><p>Şoförlerin girdiği kayıtlar onayına düşer. Onayladıkların raporlara ve bakım takvimine kendiliğinden işlenir.</p></div>
     </div>
   </div>
 </section>
@@ -348,7 +362,8 @@ footer a:hover{color:var(--text)}
         <div class="amt">Teklif alın <small>/ araç başı</small></div>
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Web yönetim paneli</li>
-          <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Şoför ve yönetici hesapları</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Şoför uygulaması ve kayıt onayı</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Fiş fotoğrafı ve otomatik okuma</li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Filo raporları ve bakım takvimi</li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Excel içe/dışa aktarım</li>
         </ul>
@@ -365,9 +380,11 @@ footer a:hover{color:var(--text)}
     <div class="faq">
       <details><summary>Driventa ücretli mi?</summary><p>Tek araç için tüm temel özellikler ücretsizdir. Birden fazla araç, reklamsız kullanım ve gelişmiş çıktılar için Premium, şirketler için İşletme paketi sunulacaktır.</p></details>
       <details><summary>İnternet olmadan çalışıyor mu?</summary><p>Evet. Bireysel uygulama tamamen çevrimdışı çalışır; kayıtların telefonunda saklanır.</p></details>
-      <details><summary>Verilerim nerede saklanıyor?</summary><p>Bireysel kullanımda yalnızca kendi telefonunda. İşletme paketinde, ekibinin verilere ortak erişebilmesi için veriler güvenli bulut sunucularında tutulur; ayrıntılar gizlilik politikamızda yer alır.</p></details>
+      <details><summary>Verilerim nerede saklanıyor?</summary><p>Bireysel kullanımda yalnızca kendi telefonunda. İşletme paketinde, ekibinin verilere ortak erişebilmesi için veriler Avrupa Birliği'ndeki güvenli veri merkezlerinde tutulur; ayrıntılar <a href="gizlilik.html">gizlilik politikamızda</a> ve <a href="isletme-aydinlatma.html">İşletme Aydınlatma Metni</a>'nde yer alır.</p></details>
       <details><summary>Yakıt tüketimi nasıl hesaplanıyor?</summary><p>İki "tam depo" kaydı arasında alınan toplam yakıt, gidilen kilometreye bölünür. Yeterli veri yoksa tahmini bir sayı göstermeyiz, eksik olanı söyleriz.</p></details>
-      <details><summary>Ne zaman kullanabilirim?</summary><p>Android uygulaması yakında Google Play'de. İşletme paketi için erken erişim başvurularını şimdiden alıyoruz.</p></details>
+      <details><summary>Ne zaman kullanabilirim?</summary><p>Android uygulaması yakında Google Play'de. Driventa İşletme kullanıma hazır; şirket hesapları demo görüşmesinin ardından tarafımızca açılıyor. Başvurmak için demo formunu doldurman yeterli.</p></details>
+      <details><summary>Şoförler kendi masraf raporlarını görebilir mi?</summary><p>Hayır. Şoförler yalnızca kendilerine atanan araçlara kayıt girer ve kendi kayıtlarının onay durumunu görür. Toplamlar, raporlar ve diğer şoförlerin kayıtları sadece yöneticilere açıktır.</p></details>
+      <details><summary>Şoförün kişisel araç kayıtları şirkete görünür mü?</summary><p>Hayır. Şoför Driventa'yı kendi aracı için de kullanıyorsa, kişisel kayıtları telefonunda kalır ve şirketle paylaşılmaz.</p></details>
     </div>
   </div>
 </section>
@@ -423,6 +440,11 @@ const links=document.getElementById('navLinks');
 document.getElementById('menuBtn').addEventListener('click',()=>links.classList.toggle('open'));
 links.addEventListener('click',e=>{ if(e.target.tagName==='A') links.classList.remove('open'); });
 
+// İşletme ekran görüntüsü sekmeleri
+document.querySelectorAll('[data-shot]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-shot]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.shot-frame a').forEach((im,i)=>im.hidden=i!==+b.dataset.shot);
+}));
 // Demo formu: talebi Web3Forms üzerinden doğrudan info@driventa.com.tr adresine gönderir
 const form=document.getElementById('demoForm');
 const W3F_KEY='5a34d46d-0724-4652-81fd-889bc1f142ae';
